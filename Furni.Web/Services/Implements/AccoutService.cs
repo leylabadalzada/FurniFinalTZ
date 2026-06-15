@@ -1,4 +1,5 @@
 ﻿using Furni.Web.DTOs.User;
+using Furni.Web.Extentions;
 using Furni.Web.Models;
 using Furni.Web.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
@@ -9,11 +10,13 @@ namespace Furni.Web.Services.Implements
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly IWebHostEnvironment _env;
 
-        public AccoutService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
+        public AccoutService(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IWebHostEnvironment env)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _env = env;
         }
 
         public async Task<bool> RegisterAsync(RegisterDto dto) //eger parametrde 2den artiq nese isteyirsense, onu dto-ya cixarmaq daha meslehetlidir.
@@ -24,9 +27,8 @@ namespace Furni.Web.Services.Implements
                 Email = dto.Email,
                 FirstName = dto.FirstName,
                 LastName = dto.LastName,
-                ImageName = "",
-                ImageUrl = ""
-                //todo:imagename ve imageurl ucun extension lazimdir. Zeynebde o var. Ona gore merge edenden sonra duzeldecem bunu.
+                ImageName = dto.Image.UploadFile(_env.WebRootPath, "assets/images/users"),
+
             };
             var result = await _userManager.CreateAsync(user, dto.Password);
             return result.Succeeded;
