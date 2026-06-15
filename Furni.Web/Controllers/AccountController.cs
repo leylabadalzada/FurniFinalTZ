@@ -1,0 +1,60 @@
+﻿using Furni.Web.DTOs.User;
+using Furni.Web.Models;
+using Furni.Web.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Furni.Web.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly UserManager<AppUser> _userManager;
+        private readonly SignInManager<AppUser> _signInManager;
+        readonly IAccoutService _service; //bunu yazmisansa bir de burda yendien eyni seyleri yazmaga ehtiyac yoxdur.
+
+        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IAccoutService service)
+        {
+            _userManager = userManager;
+            _signInManager = signInManager;
+            _service = service;
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(RegisterDto dto)
+        {
+            if (!ModelState.IsValid) return View(dto);
+            var result = await _service.RegisterAsync(dto);
+
+            //foreach (var error in result.Errors)
+            //    ModelState.AddModelError("", error.Description);
+            if (!result) return BadRequest();
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(LoginDto dto)
+        {
+            var result = await _service.LoginAsync(dto);
+            if (!result) ModelState.AddModelError("", "Email və ya şifrə yanlışdır");
+            return RedirectToAction("Index", "Home");
+        }
+        //buracan hamisi duzeldi. qaldi logout. sen daxil oldunsa, senin ad soyadin cixmalidir. Yeni, yeniden daxil ol ve qeydiyyat qalmir. amma ela yazmisan. xirda sehvler normaldi. ilk defedi ozun yazirsan. AFERIN! beyendim!
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+    }
+}

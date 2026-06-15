@@ -1,0 +1,30 @@
+﻿@model LoginDto
+@{
+    ViewData["Title"] = "Giriş";
+}
+
+<div class="container" style="margin-top:60px; max-width:450px">
+    <h2 class="mb-4">Giriş</h2>
+
+    <form asp-controller="account" asp-action="login" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email"  type="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Şifrə</label>
+            <input asp-for="Password" type="password" class="form-control" required />
+        </div>
+        <div class="mb-3 form-check">
+            <input asp-for="RememberMe" type="checkbox" class="form-check-input" />
+            <label class="form-check-label">Məni xatırla</label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Daxil ol</button>
+        <div class="text-center mt-3">
+            <a asp-controller="account" asp-action="register">Hesabın yoxdur? Qeydiyyat</a>
+        </div>
+    </form>
+</div>

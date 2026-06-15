@@ -1,0 +1,47 @@
+﻿@model ProductCreateDto
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="card card-primary card-outline mb-4">
+    <!--begin::Header-->
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Create Product</h4>
+    </div>
+    <!--end::Header-->
+    <!--begin::Form-->
+    <form asp-controller="product" asp-action="Create" method="post" asp-antiforgery="true" enctype="multipart/form-data">
+        <!--begin::Body-->
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="@Model.Name" class="form-label">Name</label>
+                <input asp-for="@Model.Name" class="form-control" placeholder="e.g. Technology" />
+                <span asp-validation-for="@Model.Name" class="text-danger"></span>
+            </div> @* bu bir inputdur. Name ucundur. Diger 2si ucun de bele yaratmalisan. *@
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="@Model.Price" class="form-label">Price</label>
+                <input asp-for="@Model.Price" class="form-control"/>
+                <span asp-validation-for="@Model.Price" class="text-danger"></span>
+            </div> @*bu price ucun*@
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="@Model.Image" class="form-label">Choose a file</label>
+                <input asp-for="@Model.Image" type="file" class="form-control" /> @*bu inputdur. bura  file tipi bildiririk.*@
+                <span asp-validation-for="@Model.Image" class="text-danger"></span>
+                @*bu image ucun. Lakin, burada bir istisna var. Image IFormFile oldugu ucun file tipi
+                    bildirmelisen. Ve inputun onu tanimasi ucun form-a multipart elave edirsen.
+                *@
+            </div>
+        </div>
+        <!--end::Body-->
+        <!--begin::Footer-->
+        <div class="card-footer">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a class="btn btn-secondary" asp-area="admin" asp-controller="product" asp-action="index">Cancel</a>
+        </div>
+        <!--end::Footer-->
+    </form>
+    <!--end::Form-->
+</div> 

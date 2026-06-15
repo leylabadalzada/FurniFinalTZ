@@ -1,0 +1,46 @@
+﻿@model RegisterDto
+@{
+    ViewData["Title"] = "Qeydiyyat";
+}
+
+<div class="container" style="margin-top:60px; max-width:450px">
+    <h2 class="mb-4">Qeydiyyat</h2>
+
+    <form asp-controller="Account" asp-action="register" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label">Ad</label> 
+            <input asp-for="FirstName"  class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label">Soyad</label>
+            <input asp-for="LastName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label">İstifadəçi adı</label>
+            <input asp-for="UserName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Image" class="form-label">İstifadəçi adı</label>
+            <input asp-for="Image" type="file" class="form-control" required /> 
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">Şifrə</label>
+            <input asp-for="Password" type="password" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label">Şifrənin təkrarı</label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Qeydiyyatdan keç</button>
+        <div class="text-center mt-3">
+            <a asp-controller="account" asp-action="login">Hesabın var? Giriş et</a>
+        </div>
+    </form>
+</div>
