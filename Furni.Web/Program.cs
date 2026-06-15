@@ -30,7 +30,8 @@ builder.Services.AddScoped<IGenericRepository<BasketItem>, GenericRepository<Bas
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IAccoutService, AccoutService>();
-//builder.Services.AddScoped<IBasketService, BasketService>();
+builder.Services.AddScoped<IBasketService, BasketService>();
+builder.Services.AddScoped<IBlogService, BlogService>();
 //builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
 
@@ -84,8 +85,7 @@ using (var scope = app.Services.CreateScope())
             LastName = "Admin",
             Email = adminEmail,
             UserName = adminEmail,
-            ImageName = "",
-            ImageUrl = ""
+            ImageName = ""
         };
         await userManager.CreateAsync(admin, "Admin123!");
         await userManager.AddToRoleAsync(admin, "Admin");

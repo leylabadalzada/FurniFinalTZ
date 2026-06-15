@@ -9,9 +9,9 @@ namespace Furni.Web.Services.Implements
         private string toEmail;
         private SecureString? appPassword;
 
-        public void SendEmailAsync(string email, string subject, string body)
+        public void SendEmailAsync(string fromEmail, string subject, string body)
         {
-            var fromEmail = "demofurnishop@gmail.com";
+            var toEmail = "demofurnishop@gmail.com";
             var appPassword = "pxxv oapx ylyd gocf";
 
             MailMessage message = new MailMessage();
@@ -19,7 +19,7 @@ namespace Furni.Web.Services.Implements
             message.Subject = subject;
             message.Body = body;
             message.IsBodyHtml = true; // Mesajın içində HTML (rəng, link) ola bilsin deyə
-            message.To.Add(email);     // Metodun qəbul etdiyi 'email' dəyişəni
+            message.To.Add(toEmail);     // Metodun qəbul etdiyi 'fromEmail' dəyişəni
             // 2. POÇTALYONU ÇAĞIRIRIQ (SmtpClient məhz bura yazılır)
             using (SmtpClient smtpClient = new SmtpClient("smtp.gmail.com"))
             {

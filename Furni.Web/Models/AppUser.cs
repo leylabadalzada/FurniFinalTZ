@@ -9,7 +9,6 @@ namespace Furni.Web.Models
         public string LastName { get; set; }
         public List<Comment> Comments { get; set; } = new();
         public List<Basket> Baskets { get; set; } = new();
-        public string? ImageUrl { get; set; }
         public string ImageName { get; set; }
         [NotMapped] //hansi property ustunde bu yazilsa, db-ye getmeye qoymur.
         public string FullName { get { return $"{FirstName} {LastName}"; } } //buna deyer menimsetmirik. Sadece movcud olan ad soyadi cixarmasi ucundur. bunu db-ye de gondermirik. cunki, melumat tekrarligi olur.

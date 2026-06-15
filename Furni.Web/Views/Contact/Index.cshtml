@@ -1,4 +1,5 @@
-﻿ <!-- Start Hero Section -->
+﻿@model EmailDto 
+<!-- Start Hero Section -->
 <div class="hero">
     <div class="container">
         <div class="row justify-content-between">
@@ -74,25 +75,29 @@
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label class="text-black" for="fname">First name</label>
-                                    <input type="text" class="form-control" id="fname" name="FirstName">
+                                    <label class="text-black" asp-for="Firstname">First name</label>
+                                    <input asp-for="Firstname" class="form-control">
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label class="text-black" for="lname">Last name</label>
-                                    <input type="text" class="form-control" id="lname" name="LastName">
+                                    <label class="text-black" asp-for="Lastname">Last name</label>
+                                    <input asp-for="Lastname" class="form-control" name="LastName">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="text-black" for="email">Email address</label>
-                            <input type="email" class="form-control" id="email" name="Email" >
+                            <label class="text-black" asp-for="Email">Email address</label>
+                            <input asp-for="Email" class="form-control" name="Email">
+                        </div>
+                        <div class="form-group">
+                            <label class="text-black" asp-for="Subject">Subject</label>
+                            <input asp-for="Subject" class="form-control" name="Email">
                         </div>
 
                         <div class="form-group mb-5">
-                            <label class="text-black" for="message">Message</label>
-                            <textarea name="Message" class="form-control" id="message" cols="30" rows="5"></textarea>
+                            <label class="text-black" asp-for="Text">Message</label>
+                            <textarea asp-for="Text" class="form-control" cols="30" rows="5"></textarea>
                         </div>
 
                         <button type="submit" class="btn">Send Message</button>
