@@ -10,13 +10,15 @@ namespace Furni.Web.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly RoleManager<Role> _roleManager;
         readonly IAccoutService _service; //bunu yazmisansa bir de burda yendien eyni seyleri yazmaga ehtiyac yoxdur.
 
-        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IAccoutService service)
+        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, IAccoutService service, RoleManager<Role> roleManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _service = service;
+            _roleManager = roleManager;
         }
 
         [HttpGet]
@@ -55,6 +57,27 @@ namespace Furni.Web.Controllers
         {
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
+        }
+
+        public async Task CreateAdmin()
+        {
+            var admin = new AppUser
+            {
+                Id = 100,
+                Email = "admin@gmail.com",
+                FirstName = "Admin",
+                LastName = "Admin 1",
+                UserName = "admin123"
+            };
+
+            await _userManager.CreateAsync(admin, "Admin123@");
+            await _userManager.AddToRoleAsync(admin, "Admin");
+        }
+
+        public async Task CreateRole()
+        {
+            await _roleManager.CreateAsync(new Role { Name = "Admin",Description = "" });
+            await _roleManager.CreateAsync(new Role { Name = "User", Description="" });
         }
     }
 }

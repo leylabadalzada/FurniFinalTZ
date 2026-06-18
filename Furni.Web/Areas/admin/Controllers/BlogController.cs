@@ -1,11 +1,13 @@
 ﻿using Furni.Web.DTOs.Blog;
 using Furni.Web.Models;
 using Furni.Web.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Furni.Web.Areas.admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles ="Admin")]
     public class BlogController : Controller
     {
         private readonly IBlogService _blogService;

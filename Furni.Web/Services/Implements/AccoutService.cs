@@ -31,6 +31,7 @@ namespace Furni.Web.Services.Implements
 
             };
             var result = await _userManager.CreateAsync(user, dto.Password);
+            await _userManager.AddToRoleAsync(user, "User");
             return result.Succeeded;
         }
 

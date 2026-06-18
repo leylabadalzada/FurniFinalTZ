@@ -1,10 +1,12 @@
 ﻿using Furni.Web.DTOs.Products;
 using Furni.Web.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Furni.Web.Areas.admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles ="Admin")]
     public class ProductController : Controller
     {
         readonly IProductService _service;
