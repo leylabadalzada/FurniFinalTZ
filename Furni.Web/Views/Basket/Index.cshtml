@@ -1,0 +1,72 @@
+﻿@using Furni.Web.Services.Interfaces
+@model List<BasketItemDto>
+
+<div class="untree_co-section before-footer-section" style="padding: 60px 0;">
+    <div class="container">
+        <nav style="font-size:14px; margin-bottom:10px;">
+            <a href="/">Ana Səhifə</a> / <span>Səbət</span>
+        </nav>
+        <h2 class="mb-4">Səbətim</h2>
+        @if (Model == null || !Model.Any())
+        {
+            <div class="text-center" style="padding: 60px 0;">
+                <h4>Səbətiniz boşdur</h4>
+                <p>Nəsə alın — <a href="/Shop">Shopa keçin</a></p>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-md-8">
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex align-items-center border rounded mb-3 p-3">
+                            <img src="@item.ProductImage" width="120" height="100" class="me-4" style="object-fit:cover; border-radius:8px;">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1">@item.ProductName</h5>
+                                <p class="text-success fw-bold mb-0">$@item.ProductPrice.ToString("0.00")</p>
+                            </div>
+                            <div class="d-flex align-items-center me-3">
+                                <a href="/Basket/Decrease?id=@item.Id" class="btn btn-outline-secondary btn-sm">-</a>
+                                <span class="mx-2">@item.Quantity</span>
+                                <a href="/Basket/Increase?id=@item.Id" class="btn btn-outline-secondary btn-sm">+</a>
+                            </div>
+                            <a href="/Basket/Remove?id=@item.Id" class="btn btn-outline-danger btn-sm">Sil</a>
+                        </div>
+                    }
+                </div>
+                <div class="col-md-4">
+                    <div class="border rounded p-4" style="background:#f9f9f9;">
+                        <h5 class="mb-3">Səbətdəki məhsullar</h5>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Məhsulların qiyməti:</span>
+                            <strong>$@Model.Sum(x => x.ProductPrice * x.Quantity).ToString("0.00")</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Endirim dəyəri:</span>
+                            <span class="text-danger">-$0.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold text-success mb-3">
+                            <span>Toplam qiymət:</span>
+                            <span>$@Model.Sum(x => x.ProductPrice * x.Quantity).ToString("0.00")</span>
+                        </div>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a href="#" class="btn btn-success w-100" style="background:#7cb518; border:none; padding:12px;">
+                                SİFARİŞİ RƏSMİLƏŞDİR
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="/Account/Login" class="btn btn-success w-100" style="background:#7cb518; border:none; padding:12px;">
+                                SİFARİŞİ RƏSMİLƏŞDİR
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,25 +1,30 @@
 ﻿using Furni.Web.Data;
 using Furni.Web.DTOs.Email;
 using Furni.Web.Models;
-using Furni.Web.Services.Interfaces;
+using MailKit.Net.Smtp;
+using MailKit.Security;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using MimeKit;
 
 namespace Furni.Web.Controllers
 {
     public class ContactController : Controller
     {
         private readonly AppDbContext _context;
-        readonly IEmailService _emailService;
+        private readonly EmailSettings _emailSettings;
 
-        public ContactController(AppDbContext context, IEmailService emailService)
+        public ContactController(AppDbContext context, IOptions<EmailSettings> emailSettings)
         {
             _context = context;
-            _emailService = emailService;
+            _emailSettings = emailSettings.Value;
         }
 
         [HttpGet]
         public IActionResult Index()
         {
+            var reviews = _context.Reviews.OrderByDescending(r => r.Id).ToList();
+            ViewBag.Reviews = reviews;
             return View();
         }
 
@@ -27,17 +32,34 @@ namespace Furni.Web.Controllers
         public async Task<IActionResult> Index(EmailDto dto)
         {
             if (!ModelState.IsValid) return View(dto);
+
+            // Verilənlər bazasına yaz
             var contact = new Contact
             {
                 Email = dto.Email,
-                Message = dto.Subject,
-                Name = dto.Firstname + dto.Lastname,
+                Name = dto.Firstname + " " + dto.Lastname,
                 Subject = dto.Subject,
+                Message = dto.Text
             };
-
             await _context.AddAsync(contact);
             await _context.SaveChangesAsync();
-            await _emailService.SendEmailAsync(dto.Email, dto.Subject, dto.Text);
+
+            // Email göndər
+            var email = new MimeMessage();
+            email.From.Add(MailboxAddress.Parse(_emailSettings.SenderEmail));
+            email.To.Add(MailboxAddress.Parse(_emailSettings.SenderEmail));
+            email.Subject = $"Yeni mesaj: {dto.Subject}";
+            email.Body = new TextPart("plain")
+            {
+                Text = $"Ad: {dto.Firstname} {dto.Lastname}\nEmail: {dto.Email}\n\nMesaj:\n{dto.Text}"
+            };
+
+            using var smtp = new SmtpClient();
+            await smtp.ConnectAsync(_emailSettings.SmtpHost, _emailSettings.SmtpPort, SecureSocketOptions.Auto);
+            await smtp.AuthenticateAsync(_emailSettings.SenderEmail, _emailSettings.SenderPassword);
+            await smtp.SendAsync(email);
+            await smtp.DisconnectAsync(true);
+
             return RedirectToAction("Index", "Home");
         }
     }
