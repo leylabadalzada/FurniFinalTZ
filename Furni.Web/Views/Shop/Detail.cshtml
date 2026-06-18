@@ -1,0 +1,80 @@
+﻿@model Furni.Web.DTOs.Products.ProductGetDto
+
+<!-- Məhsul məlumatları -->
+<div class="untree_co-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="@Model.Image" class="img-fluid" alt="@Model.Name">
+            </div>
+            <div class="col-md-6">
+                <h2>@Model.Name</h2>
+                <strong>$@Model.Price.ToString("0.00")</strong>
+                <a href="/Basket/Add?productId=@Model.Id" class="btn btn-secondary mt-3">
+                    Səbətə əlavə et
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Rəylər bölməsi -->
+<div class="untree_co-section">
+    <div class="container">
+        <h3 class="mb-4">Məhsul haqqında rəylər</h3>
+
+        @if (ViewBag.Reviews != null && ((List<Furni.Web.Models.Review>)ViewBag.Reviews).Count > 0)
+        {
+            @foreach (var r in (List<Furni.Web.Models.Review>)ViewBag.Reviews)
+            {
+                <div class="border rounded p-3 mb-3">
+                    <strong>@r.Name</strong>
+                    <span class="ms-2" style="color:#f5a623;">
+                        @for (int i = 0; i < r.Rating; i++)
+                        {
+                            <span>★</span>
+                        }
+                    </span>
+                    <p class="mb-0 mt-2">@r.Text</p>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted">Hələ rəy yoxdur.</p>
+        }
+
+        <!-- Rəy forması -->
+        <form action="/Review/Create" method="post" class="mt-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <div class="form-group mb-3">
+                <input name="name" class="form-control" placeholder="Adınız" required />
+            </div>
+            <div class="form-group mb-3">
+                <div class="d-flex gap-2" style="font-size:24px;">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span onclick="setRating(@i)" id="star_@i"
+                              style="cursor:pointer; color:#ccc;">★</span>
+                    }
+                </div>
+                <input type="hidden" name="rating" id="ratingInput" value="0" />
+            </div>
+            <div class="form-group mb-3">
+                <textarea name="text" class="form-control" rows="3"
+                          placeholder="Rəyinizi yazın..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Göndər</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function setRating(val) {
+        document.getElementById('ratingInput').value = val;
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById('star_' + i).style.color = i <= val ? '#f5a623' : '#ccc';
+        }
+    }
+</script>
